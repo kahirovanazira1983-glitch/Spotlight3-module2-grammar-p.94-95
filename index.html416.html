@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 — Модуль 2: 30 интерактивных игр (Притяжательные местоимения, Мн. число, Past Simple to be)</title>
+<style>
+  :root {
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    --text: #1E293B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #FF6CAB 0%, #7366FF 32%, #43CBFF 65%, #9708CC 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(90deg, #FF0844 0%, #FFB199 30%, #00C6FB 65%, #005BEA 100%);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+  .title-box p {
+    margin: 3px 0 0;
+    font-size: 0.88rem;
+    opacity: 0.96;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .badge-score {
+    background: #FFFBEB;
+    color: #B45309;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+  }
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-music { background: #FFD93D; color: #1E293B; }
+  .btn-cheat { background: #10B981; color: #fff; }
+  .btn-gift { background: #EC4899; color: #fff; }
+  .btn-cert { background: #F97316; color: #fff; }
+  .btn-speak { background: #3B82F6; color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+
+  .container {
+    max-width: 1180px;
+    margin: 22px auto 60px;
+    padding: 0 16px;
+  }
+
+  .progress-wrap {
+    background: rgba(255,255,255,0.94);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+  .progress-bar {
+    height: 16px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #EC4899, #F59E0B, #10B981, #3B82F6);
+    transition: width 0.4s ease;
+  }
+
+  .game-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 8px;
+    background: rgba(255,255,255,0.94);
+    padding: 14px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .nav-dot {
+    border: 2px solid #CBD5E1;
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .nav-dot:hover { border-color: #EC4899; transform: scale(1.05); }
+  .nav-dot.active {
+    background: linear-gradient(135deg, #EC4899, #8B5CF6);
+    color: #fff;
+    border-color: transparent;
+  }
+  .nav-dot.done {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .game-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 4px solid #F472B6;
+  }
+  .game-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px dashed #E2E8F0;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .game-tag {
+    background: linear-gradient(90deg, #EC4899, #8B5CF6);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .game-title {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #0F172A;
+  }
+  .game-task {
+    font-size: 1.04rem;
+    background: #FDF2F8;
+    border-left: 5px solid #EC4899;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  .prompt-box {
+    background: linear-gradient(135deg, #FEF9C3, #FCE7F3);
+    border: 3px solid #F472B6;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .prompt-en {
+    font-size: 1.42rem;
+    font-weight: 800;
+    color: #1E293B;
+    margin-bottom: 6px;
+  }
+  .prompt-ru {
+    font-size: 0.98rem;
+    color: #475569;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .opt-btn {
+    background: #F8FAFC;
+    border: 3px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #1E293B;
+  }
+  .opt-btn:hover {
+    background: #FDF2F8;
+    border-color: #EC4899;
+    transform: translateY(-2px);
+  }
+  .opt-btn.correct {
+    background: #DCFCE7;
+    border-color: #16A34A;
+    color: #14532D;
+  }
+  .opt-btn.wrong {
+    background: #FEE2E2;
+    border-color: #DC2626;
+    color: #7F1D1D;
+  }
+
+  .builder-area {
+    min-height: 58px;
+    background: #F1F5F9;
+    border: 3px dashed #94A3B8;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  }
+  .chip.in-answer {
+    background: linear-gradient(135deg, #EC4899, #F97316);
+  }
+
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 3px solid #CBD5E1;
+    background: #F8FAFC;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1rem;
+  }
+  .match-item.selected {
+    border-color: #EC4899;
+    background: #FCE7F3;
+  }
+  .match-item.matched {
+    border-color: #16A34A;
+    background: #DCFCE7;
+    color: #14532D;
+    cursor: default;
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .text-input {
+    font-size: 1.15rem;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border: 3px solid #94A3B8;
+    font-weight: 700;
+    min-width: 240px;
+  }
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: none;
+  }
+  .feedback.ok {
+    display: block;
+    background: #DCFCE7;
+    color: #166534;
+    border: 2px solid #22C55E;
+  }
+  .feedback.err {
+    display: block;
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #EF4444;
+  }
+
+  .game-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 2px solid #F1F5F9;
+  }
+
+  /* Modals */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .modal.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 940px;
+    width: 100%;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    margin: auto;
+  }
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #EF4444;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  /* Cheat Sheet */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .cheat-card {
+    background: #F8FAFC;
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid #CBD5E1;
+  }
+  .cheat-card h3 {
+    margin: 0 0 8px;
+    color: #BE185D;
+    font-size: 1.04rem;
+  }
+  table.gram {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.gram th, table.gram td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  table.gram th { background: #FCE7F3; }
+
+  /* Gift Chest */
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .gift-item {
+    border: 3px dashed #CBD5E1;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    background: #F8FAFC;
+    opacity: 0.55;
+  }
+  .gift-item.unlocked {
+    border: 3px solid #F59E0B;
+    background: linear-gradient(135deg, #FEF9C3, #FCE7F3);
+    opacity: 1;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+  }
+  .gift-emoji { font-size: 2.5rem; }
+  .surprise-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #FDF2F8, #EFF6FF);
+    border: 3px solid #EC4899;
+    text-align: center;
+  }
+
+  /* Certificate */
+  .cert-paper {
+    border: 12px double #EC4899;
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    background: radial-gradient(circle at top, #FFFBEB 0%, #FCE7F3 60%, #E0E7FF 100%);
+    color: #1E293B;
+  }
+  .cert-paper h2 {
+    font-size: 2rem;
+    color: #BE185D;
+    margin: 6px 0;
+  }
+  .cert-name-input {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #BE185D;
+    background: transparent;
+    color: #0F172A;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 85%;
+    max-width: 440px;
+  }
+  .cert-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    font-weight: 800;
+  }
+  .cert-pill {
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid #EC4899;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintable, #certPrintable * { visibility: visible; }
+    #certPrintable {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-box">
+      <h1>🦄 Spotlight 3 • Module 2: 30 Игр</h1>
+      <p>Притяжательные местоимения, множ. число <b>-s</b> и глагол <b>to be (Past Simple: was / were)</b></p>
+    </div>
+    <div class="controls">
+      <span class="badge-score">⭐ Звёзды: <span id="starCount">0</span> / 300</span>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-gift" onclick="openGifts()">🎁 Подарки</button>
+      <button class="btn btn-cert" onclick="openCert()">🏆 Сертификат</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Пройдено игр: <b id="doneCount">0</b> из 30</span>
+      <span id="rankLabel">Ученик 3 класса 🎒</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="game-nav" id="gameNav"></div>
+
+  <div class="game-card" id="gameStage"></div>
+</div>
+
+<!-- Шпаргалка на русском языке -->
+<div class="modal" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('cheatModal')">✕</button>
+    <h2>📖 Шпаргалка: Spotlight 3 — Модуль 2 (по страницам 94–95)</h2>
+
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>1. Притяжательные местоимения</h3>
+        <p style="font-size:0.84rem; margin:0 0 6px;">Показывают принадлежность (чей?) и стоят <b>перед существительным</b>: <i>my schoolbag, This is my mother</i>.</p>
+        <table class="gram">
+          <tr><th>Личные (кто?)</th><th>Притяжательные (чей?)</th><th>Перевод</th></tr>
+          <tr><td>I (я)</td><td><b>my</b></td><td>мой, моя, моё</td></tr>
+          <tr><td>you (ты)</td><td><b>your</b></td><td>твой, твоя</td></tr>
+          <tr><td>he (он)</td><td><b>his</b></td><td>его</td></tr>
+          <tr><td>she (она)</td><td><b>her</b></td><td>её</td></tr>
+          <tr><td>it (оно/это)</td><td><b>its</b></td><td>его, её (о предмете/животном)</td></tr>
+          <tr><td>we (мы)</td><td><b>our</b></td><td>наш, наша</td></tr>
+          <tr><td>you (вы)</td><td><b>your</b></td><td>ваш, ваша</td></tr>
+          <tr><td>they (они)</td><td><b>their</b></td><td>их</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat-card">
+        <h3>2. Множественное число (-s)</h3>
+        <p style="font-size:0.88rem; line-height:1.45;">
+          Большинство существительных образуют множественное число путём прибавления окончания <b>-s</b>:<br>
+          • <i>pen → pen<b>s</b></i> (ручка → ручки)<br>
+          • <i>book → book<b>s</b></i> (книга → книги)<br>
+          • <i>sister → sister<b>s</b></i> (сестра → сёстры)<br>
+          • <i>brother → brother<b>s</b></i> (брат → братья)
+        </p>
+        <h3 style="margin-top:12px;">3. Сигналы Past Simple</h3>
+        <p style="font-size:0.86rem; line-height:1.4;">
+          <b>yesterday</b> — вчера<br>
+          <b>last week / month / year</b> — на прошлой неделе / в прошлом месяце / году<br>
+          <b>two days ago</b> — два дня назад<br>
+          <b>in 1975</b> — в 1975 году
+        </p>
+      </div>
+
+      <div class="cheat-card">
+        <h3>4. Глагол to be (Past Simple: был/были)</h3>
+        <table class="gram">
+          <tr><th>Утверждение (+)</th><th>Отрицание (–)</th><th>Вопрос (?)</th></tr>
+          <tr><td>I <b>was</b></td><td>I <b>wasn't</b> (was not)</td><td><b>Was</b> I?</td></tr>
+          <tr><td>You <b>were</b></td><td>You <b>weren't</b> (were not)</td><td><b>Were</b> you?</td></tr>
+          <tr><td>He/She/It <b>was</b></td><td>He/She/It <b>wasn't</b></td><td><b>Was</b> he/she/it?</td></tr>
+          <tr><td>We/You/They <b>were</b></td><td>We/You/They <b>weren't</b></td><td><b>Were</b> we/you/they?</td></tr>
+        </table>
+      </div>
+
+      <div class="cheat-card">
+        <h3>5. Краткие ответы в Past Simple</h3>
+        <table class="gram">
+          <tr><th>Вопрос</th><th>Ответ ДА / НЕТ</th></tr>
+          <tr><td><b>Were</b> you at the cinema yesterday?</td><td>Yes, I <b>was</b> / we <b>were</b>.<br>No, I <b>wasn't</b> / we <b>weren't</b>.</td></tr>
+          <tr><td><b>Was</b> he/she/it at the cinema?</td><td>Yes, he/she/it <b>was</b>.<br>No, he/she/it <b>wasn't</b>.</td></tr>
+          <tr><td><b>Were</b> they at the cinema?</td><td>Yes, they <b>were</b>.<br>No, they <b>weren't</b>.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Сундук с подарками -->
+<div class="modal" id="giftModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeModal('giftModal')">✕</button>
+    <h2>🎁 Волшебный сундук подарков Spotlight 3</h2>
+    <p>Собирай звёзды в играх, чтобы открыть все 6 наклеек-наград и главный супер-приз!</p>
+    <div class="gift-grid" id="giftGrid"></div>
+    <div class="surprise-box" id="superGiftBox"></div>
+  </div>
+</div>
+
+<!-- Сертификат о прохождении -->
+<div class="modal" id="certModal">
+  <div class="modal-box">
+    <button class="close-btn no-print" onclick="closeModal('certModal')">✕</button>
+    <div id="certPrintable" class="cert-paper">
+      <div style="font-size:2.6rem;">👑🌟🦄</div>
+      <h2>СЕРТИФИКАТ О ПРОХОЖДЕНИИ</h2>
+      <p style="font-size:1.05rem; margin:4px 0;">Награждается ученик(ца)</p>
+      <input type="text" id="studentName" class="cert-name-input" placeholder="Впиши своё имя и фамилию" value="Чемпион английского языка">
+      <p style="font-size:1.05rem; margin:8px 0;">за блестящее прохождение 30 интерактивных игр по теме<br><b>Spotlight 3 • Module 2 (Притяжательные местоимения, Мн. число и Past Simple to be)</b></p>
+      <div class="cert-stats">
+        <div class="cert-pill">⭐ Звёзд: <span id="certStars">0</span> / 300</div>
+        <div class="cert-pill">🎮 Игр пройдено: <span id="certGames">0</span> / 30</div>
+        <div class="cert-pill">🏅 Результат: <span id="certGrade">5 (Отлично!)</span></div>
+      </div>
+      <p style="font-size:0.9rem; color:#831843; margin-top:14px;">Дата: <span id="certDate"></span> • Spotlight 3 Grammar Club</p>
+    </div>
+    <div style="text-align:center; margin-top:16px;" class="no-print">
+      <button class="btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Музыкальный синтезатор и голосовая озвучка ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.2, type = 'sine', vol = 0.1) {
+  ensureAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur);
+}
+
+function playSuccess() {
+  playTone(587.33, 0.12, 'triangle', 0.14);
+  setTimeout(() => playTone(739.99, 0.12, 'triangle', 0.14), 100);
+  setTimeout(() => playTone(880.00, 0.26, 'triangle', 0.17), 200);
+}
+
+function playError() {
+  playTone(210, 0.18, 'sawtooth', 0.09);
+  setTimeout(() => playTone(175, 0.24, 'sawtooth', 0.09), 150);
+}
+
+// Красивая нежная мелодия-шкатулка
+const songNotes = [
+  659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33, 659.25,
+  783.99, 880.00, 1046.50, 987.77, 783.99, 659.25, 587.33, 523.25
+];
+let step = 0;
+
+function toggleMusic() {
+  ensureAudio();
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+  } else {
+    musicPlaying = true;
+    btn.textContent = '🎶 Музыка: ВКЛ';
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(songNotes[step % songNotes.length], 0.35, 'sine', 0.045);
+      step++;
+    }, 360);
+  }
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/___/g, ' ').replace(/\//g, ' ');
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'en-GB';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+// --- 30 интерактивных игр по фотографиям учебника (Модуль 2) ---
+const games = [
+  // Блок 1: Притяжательные местоимения (my, your, his, her, its, our, their)
+  {
+    type: 'choice', tag: 'Игра 1 • Притяжательные местоимения', title: 'Пример из учебника',
+    task: 'Выбери притяжательное местоимение для слова «I» (я).',
+    en: 'Look at ___ schoolbag!', ru: 'Посмотри на мой портфель!',
+    options: ['my', 'his', 'her'], answer: 'my',
+    explain: 'От личного местоимения I (я) образуется притяжательное my (мой).'
+  },
+  {
+    type: 'choice', tag: 'Игра 2 • Притяжательные местоимения', title: 'Семья (Mother)',
+    task: 'Вставь пропущенное слово из примера в учебнике.',
+    en: 'This is ___ mother.', ru: 'Это моя мама.',
+    options: ['I', 'my', 'me'], answer: 'my',
+    explain: 'Перед существительным mother ставим притяжательное местоимение my.'
+  },
+  {
+    type: 'choice', tag: 'Игра 3 • Притяжательные местоимения', title: 'Его имя (He → His)',
+    task: 'Подбери слово «его» для мальчика.',
+    en: 'He is my brother. ___ name is Larry.', ru: 'Он мой брат. Его зовут Ларри.',
+    options: ['Her', 'His', 'Its'], answer: 'His',
+    explain: 'Если речь о мальчике (he), используем his (его).'
+  },
+  {
+    type: 'choice', tag: 'Игра 4 • Притяжательные местоимения', title: 'Её сестра (She → Her)',
+    task: 'Выбери правильное слово для девочки (she).',
+    en: 'She is Lulu. This is ___ little sister.', ru: 'Она Лулу. Это её младшая сестрёнка.',
+    options: ['his', 'her', 'our'], answer: 'her',
+    explain: 'От местоимения she (она) образуется her (её).'
+  },
+  {
+    type: 'match', tag: 'Игра 5 • Таблица со стр. 94', title: 'Личное и притяжательное',
+    task: 'Соедини личное местоимение (кто?) с притяжательным (чей?).',
+    pairs: [
+      ['I', 'my'],
+      ['he', 'his'],
+      ['she', 'her'],
+      ['they', 'their']
+    ]
+  },
+  {
+    type: 'choice', tag: 'Игра 6 • Притяжательные местоимения', title: 'Питомец (It → Its)',
+    task: 'Какое слово подойдёт для животного или предмета (it)?',
+    en: 'Look at the dog! ___ tail is long.', ru: 'Посмотри на собаку! Её хвост длинный.',
+    options: ['Its', 'His', 'Their'], answer: 'Its',
+    explain: 'Для животных и предметов (it) в таблице на стр. 94 дано слово its.'
+  },
+  {
+    type: 'choice', tag: 'Игра 7 • Притяжательные местоимения', title: 'Наша семья (We → Our)',
+    task: 'Выбери слово «наша».',
+    en: 'We are happy. This is ___ family!', ru: 'Мы счастливы. Это наша семья!',
+    options: ['your', 'our', 'their'], answer: 'our',
+    explain: 'От местоимения we (мы) образуется our (наш, наша).'
+  },
+  {
+    type: 'choice', tag: 'Игра 8 • Притяжательные местоимения', title: 'Их дом (They → Their)',
+    task: 'Подбери правильное местоимение для «они» (they).',
+    en: 'They are my friends. ___ house is big.', ru: 'Они мои друзья. Их дом большой.',
+    options: ['Our', 'Your', 'Their'], answer: 'Their',
+    explain: 'Для they (они) используем their (их).'
+  },
+  {
+    type: 'builder', tag: 'Игра 9 • Конструктор фразы', title: 'Собери предложение',
+    task: 'Поставь слова в нужном порядке.',
+    ru: 'Перевод: «Посмотри на мой портфель!»',
+    words: ['Look', 'at', 'my', 'schoolbag!'],
+    answer: 'Look at my schoolbag!'
+  },
+  {
+    type: 'input', tag: 'Игра 10 • Напиши сам', title: 'Впиши «твой» (You → ?)',
+    task: 'Напечатай одно английское слово из таблицы стр. 94.',
+    en: 'What is ___ name?', ru: 'Как твоё имя?',
+    answer: 'your',
+    explain: 'От местоимения you образуется your (твой / ваш).'
+  },
+
+  // Блок 2: Форма множественного числа (-s)
+  {
+    type: 'choice', tag: 'Игра 11 • Множественное число', title: 'Правило со стр. 95',
+    task: 'Как образовать множественное число от слова pen (ручка)?',
+    en: 'one pen → three ___', ru: 'одна ручка → три ручки',
+    options: ['pen', 'pens', 'penes'], answer: 'pens',
+    explain: 'Как написано на стр. 95: прибавляем окончание -s → pen — pens.'
+  },
+  {
+    type: 'choice', tag: 'Игра 12 • Множественное число', title: 'Пример из учебника: book',
+    task: 'Выбери правильную форму множественного числа.',
+    en: 'one book → five ___', ru: 'одна книга → пять книг',
+    options: ['books', 'book', 'bookes'], answer: 'books',
+    explain: 'Пример из учебника: book — books.'
+  },
+  {
+    type: 'match', tag: 'Игра 13 • Один или много?', title: 'Соедини единственное и множественное число',
+    task: 'Подбери пару для каждого слова.',
+    pairs: [
+      ['pen', 'pens'],
+      ['book', 'books'],
+      ['sister', 'sisters'],
+      ['schoolbag', 'schoolbags']
+    ]
+  },
+  {
+    type: 'input', tag: 'Игра 14 • Напиши сам', title: 'Добавь окончание -s',
+    task: 'Напиши слово «ручки» по-английски.',
+    en: 'I have got two ___ (pen).', ru: 'У меня есть две ручки.',
+    answer: 'pens',
+    explain: 'Прибавляем -s к слову pen и получаем pens.'
+  },
+
+  // Блок 3: Глагол to be (Past Simple: was / were, wasn't / weren't, краткие ответы, сигналы)
+  {
+    type: 'choice', tag: 'Игра 15 • Past Simple (Утверждение)', title: 'Прошедшее время с I',
+    task: 'Выбери правильную форму глагола to be в Past Simple.',
+    en: 'I ___ at home yesterday.', ru: 'Я был дома вчера.',
+    options: ['was', 'were', 'am'], answer: 'was',
+    explain: 'В Past Simple для единственного числа (I, he, she, it) пишем was.'
+  },
+  {
+    type: 'choice', tag: 'Игра 16 • Past Simple (Утверждение)', title: 'Прошедшее время с They',
+    task: 'Какая форма нужна для множественного числа (they)?',
+    en: 'They ___ at the cinema yesterday.', ru: 'Они были в кинотеатре вчера.',
+    options: ['was', 'were', 'are'], answer: 'were',
+    explain: 'Для we, you, they в прошедшем времени используется were.'
+  },
+  {
+    type: 'choice', tag: 'Игра 17 • Past Simple (Утверждение)', title: 'Вчера в парке (She)',
+    task: 'Заполни пропуск глаголом was или were.',
+    en: 'She ___ in the park last week.', ru: 'Она была в парке на прошлой неделе.',
+    options: ['was', 'were'], answer: 'was',
+    explain: 'She (она) — единственное число, поэтому ставим was.'
+  },
+  {
+    type: 'match', tag: 'Игра 18 • Таблица Past Simple', title: 'Соедини местоимение и глагол',
+    task: 'Вспомни таблицу «Глагол to be (Past Simple)» со стр. 95.',
+    pairs: [
+      ['I / He / She / It', 'was'],
+      ['We / You / They', 'were'],
+      ['was not (кратко)', "wasn't"],
+      ['were not (кратко)', "weren't"]
+    ]
+  },
+  {
+    type: 'choice', tag: 'Игра 19 • Past Simple (Отрицание)', title: 'Пример про Криса со стр. 95',
+    task: 'Выбери правильную краткую отрицательную форму.',
+    en: 'Chris ___ at work yesterday.', ru: 'Криса не было на работе вчера.',
+    options: ["wasn't", "weren't", "isn't"], answer: "wasn't",
+    explain: 'Chris = he → отрицание was not сокращается в wasn’t.'
+  },
+  {
+    type: 'choice', tag: 'Игра 20 • Past Simple (Отрицание)', title: 'Отрицание для We',
+    task: 'Вставь пропущенное слово.',
+    en: 'We ___ at school two days ago.', ru: 'Нас не было в школе два дня назад.',
+    options: ["wasn't", "weren't", "aren't"], answer: "weren't",
+    explain: 'Для we используем were not = weren’t.'
+  },
+  {
+    type: 'builder', tag: 'Игра 21 • Конструктор отрицания', title: 'Собери предложение из учебника',
+    task: 'Расставь слова в нужном порядке.',
+    ru: 'Перевод: «Криса не было на работе вчера».',
+    words: ['Chris', "wasn't", 'at', 'work', 'yesterday.'],
+    answer: "Chris wasn't at work yesterday."
+  },
+  {
+    type: 'choice', tag: 'Игра 22 • Past Simple (Вопрос)', title: 'Пример про Майка со стр. 95',
+    task: 'В вопросе was/were ставится перед подлежащим! Выбери правильное слово.',
+    en: '___ Mike at the party yesterday?', ru: 'Майк был на вечеринке вчера?',
+    options: ['Was', 'Were', 'Is'], answer: 'Was',
+    explain: 'Mike = he (один человек), поэтому ставим Was на первое место.'
+  },
+  {
+    type: 'choice', tag: 'Игра 23 • Past Simple (Вопрос)', title: 'Вопрос про кинотеатр',
+    task: 'Выбери правильное начало вопроса со стр. 96.',
+    en: '___ you at the cinema yesterday?', ru: 'Ты был в кинотеатре вчера?',
+    options: ['Was', 'Were', 'Are'], answer: 'Were',
+    explain: 'С местоимением you всегда используется Were!'
+  },
+  {
+    type: 'choice', tag: 'Игра 24 • Краткий ответ', title: 'Отвечаем на вопрос про вчера',
+    task: 'Выбери правильный краткий ответ из таблицы учебника!',
+    en: 'Were you at the cinema yesterday? — Yes, ___ .', ru: 'Ты был в кино вчера? — Да.',
+    options: ['I was', 'I were', 'you was'], answer: 'I was',
+    explain: 'В учебнике указано: Were you...? → Yes, I was / we were.'
+  },
+  {
+    type: 'choice', tag: 'Игра 25 • Краткий ответ', title: 'Отрицательный краткий ответ',
+    task: 'Подбери правильный ответ «Нет».',
+    en: 'Was she at the cinema yesterday? — No, ___ .', ru: 'Она была в кино вчера? — Нет.',
+    options: ["she wasn't", "she weren't", "she isn't"], answer: "she wasn't",
+    explain: 'В таблице учебника: Was he/she/it...? → No, he/she/it wasn’t.'
+  },
+  {
+    type: 'match', tag: 'Игра 26 • Вопросы и ответы', title: 'Соедини вопрос с кратким ответом',
+    task: 'Найди верный краткий ответ для каждого вопроса.',
+    pairs: [
+      ['Was he at home?', 'Yes, he was.'],
+      ['Were they at the cinema?', "No, they weren't."],
+      ['Was it sunny yesterday?', "No, it wasn't."],
+      ['Were you at school?', 'Yes, we were.']
+    ]
+  },
+  {
+    type: 'choice', tag: 'Игра 27 • Сигналы Past Simple', title: 'Указатели времени',
+    task: 'Какое слово означает «вчера» и является сигналом Past Simple?',
+    en: 'I was at the zoo ___ .', ru: 'Я был в зоопарке вчера.',
+    options: ['yesterday', 'now', 'tomorrow'], answer: 'yesterday',
+    explain: 'Yesterday (вчера) — главный указатель времени Past Simple!'
+  },
+  {
+    type: 'match', tag: 'Игра 28 • Слова-сигналы', title: 'Переведи указатели времени',
+    task: 'Соедини английские сигналы времени со стр. 96 с их переводом.',
+    pairs: [
+      ['yesterday', 'вчера'],
+      ['last week', 'на прошлой неделе'],
+      ['two days ago', 'два дня назад'],
+      ['last year', 'в прошлом году']
+    ]
+  },
+  {
+    type: 'input', tag: 'Игра 29 • Напиши сам', title: 'Впиши was или were',
+    task: 'Заполни пропуск в вопросе одним словом: Was или Were.',
+    en: '___ they at the cinema yesterday?', ru: 'Они были в кинотеатре вчера?',
+    answer: 'Were',
+    explain: 'Перед местоимением they ставим Were.'
+  },
+  {
+    type: 'builder', tag: 'Игра 30 • Супер-финал Модуля 2', title: 'Собери вопрос со стр. 95',
+    task: 'Собери вопрос про вечеринку из учебника.',
+    ru: 'Перевод: «Майк был на вечеринке вчера?»',
+    words: ['Was', 'Mike', 'at', 'the', 'party', 'yesterday?'],
+    answer: 'Was Mike at the party yesterday?'
+  }
+];
+
+const giftsList = [
+  { stars: 30, emoji: '🎒', name: 'Волшебный портфель' },
+  { stars: 80, emoji: '🦊', name: 'Хитрый лисёнок' },
+  { stars: 130, emoji: '🎬', name: 'Билет в кинотеатр' },
+  { stars: 180, emoji: '🚀', name: 'Ракета времени' },
+  { stars: 240, emoji: '🦄', name: 'Радужный единорог' },
+  { stars: 300, emoji: '👑', name: 'Корона Spotlight 3' }
+];
+
+let currentIdx = 0;
+const completed = new Array(games.length).fill(false);
+let stars = 0;
+
+function updateHeader() {
+  document.getElementById('starCount').textContent = stars;
+  const done = completed.filter(Boolean).length;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('progressFill').style.width = ((done / games.length) * 100) + '%';
+
+  let rank = 'Ученик 3 класса 🎒';
+  if (done >= 26) rank = 'Гранд-мастер Spotlight 3 👑';
+  else if (done >= 16) rank = 'Путешественник во времени ⏳';
+  else if (done >= 6) rank = 'Знаток местоимений 🌟';
+  document.getElementById('rankLabel').textContent = rank;
+
+  const nav = document.getElementById('gameNav');
+  nav.innerHTML = '';
+  games.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot' + (i === currentIdx ? ' active' : '') + (completed[i] ? ' done' : '');
+    b.textContent = (i + 1) + (completed[i] ? '✓' : '');
+    b.onclick = () => { currentIdx = i; renderGame(); };
+    nav.appendChild(b);
+  });
+}
+
+function awardGame(idx, msg) {
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback ok';
+  fb.innerHTML = '🎉 ' + msg;
+  if (!completed[idx]) {
+    completed[idx] = true;
+    stars += 10;
+    playSuccess();
+    updateHeader();
+  }
+}
+
+function failGame(msg) {
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback err';
+  fb.innerHTML = '💡 Попробуй ещё раз! ' + msg;
+  playError();
+}
+
+function renderGame() {
+  const g = games[currentIdx];
+  const stage = document.getElementById('gameStage');
+  let bodyHtml = '';
+
+  if (g.type === 'choice') {
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-en">${g.en} <button class="btn btn-speak" onclick="speak(\`${g.en.replace(/'/g, "\'")}\`)">🔊 Слушать</button></div>
+        <div class="prompt-ru">${g.ru}</div>
+      </div>
+      <div class="options-grid">
+        ${g.options.map(opt => `<button class="opt-btn" onclick="checkChoice(this, \`${opt.replace(/'/g, "\'")}\`)">${opt}</button>`).join('')}
+      </div>
+    `;
+  } else if (g.type === 'input') {
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-en">${g.en} <button class="btn btn-speak" onclick="speak(\`${g.en.replace(/'/g, "\'")}\`)">🔊 Слушать</button></div>
+        <div class="prompt-ru">${g.ru}</div>
+      </div>
+      <div class="input-row">
+        <input type="text" id="userInput" class="text-input" placeholder="Введи ответ..." onkeydown="if(event.key==='Enter') checkInput()">
+        <button class="btn btn-cheat" onclick="checkInput()">Проверить ✓</button>
+      </div>
+    `;
+  } else if (g.type === 'builder') {
+    const shuffled = [...g.words].sort(() => Math.random() - 0.5);
+    bodyHtml = `
+      <div class="prompt-box">
+        <div class="prompt-ru" style="font-size:1.1rem; font-weight:700;">${g.ru}</div>
+        <button class="btn btn-speak" style="margin-top:8px;" onclick="speak(\`${g.answer.replace(/'/g, "\'")}\`)">🔊 Послушать образец</button>
+      </div>
+      <div class="builder-area" id="answerArea"></div>
+      <div class="word-bank" id="wordBank">
+        ${shuffled.map((w, i) => `<button class="chip" data-idx="${i}" onclick="toggleChip(this)">${w}</button>`).join('')}
+      </div>
+      <button class="btn btn-cheat" onclick="checkBuilder()">Проверить фразу ✓</button>
+    `;
+  } else if (g.type === 'match') {
+    const lefts = g.pairs.map((p, i) => ({ text: p[0], id: i })).sort(() => Math.random() - 0.5);
+    const rights = g.pairs.map((p, i) => ({ text: p[1], id: i })).sort(() => Math.random() - 0.5);
+    bodyHtml = `
+      <div class="match-cols">
+        <div class="match-col" id="leftCol">
+          ${lefts.map(item => `<div class="match-item" data-side="L" data-id="${item.id}" onclick="selectMatch(this)">${item.text}</div>`).join('')}
+        </div>
+        <div class="match-col" id="rightCol">
+          ${rights.map(item => `<div class="match-item" data-side="R" data-id="${item.id}" onclick="selectMatch(this)">${item.text}</div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="game-header">
+      <div>
+        <span class="game-tag">${g.tag}</span>
+        <h2 class="game-title">${g.title}</h2>
+      </div>
+      <div style="font-weight:800; color:#64748B;">Игра ${currentIdx + 1} / ${games.length}</div>
+    </div>
+    <div class="game-task">🎯 ${g.task}</div>
+    ${bodyHtml}
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="game-footer">
+      <button class="btn" style="background:#E2E8F0;" onclick="prevGame()" ${currentIdx === 0 ? 'disabled' : ''}>⬅️ Назад</button>
+      <button class="btn" style="background:#EC4899; color:#fff;" onclick="nextGame()">${currentIdx === games.length - 1 ? '🎁 Подарок и сертификат' : 'Следующая игра ➡️'}</button>
+    </div>
+  `;
+  updateHeader();
+}
+
+function checkChoice(btn, chosen) {
+  const g = games[currentIdx];
+  if (chosen === g.answer) {
+    btn.classList.add('correct');
+    speak(g.en.replace('___', g.answer));
+    awardGame(currentIdx, 'Браво! ' + g.explain);
+  } else {
+    btn.classList.add('wrong');
+    failGame(g.explain);
+  }
+}
+
+function checkInput() {
+  const g = games[currentIdx];
+  const val = document.getElementById('userInput').value.trim().toLowerCase().replace(/’/g, "'");
+  if (val === g.answer.toLowerCase()) {
+    speak(g.en.replace('___', g.answer));
+    awardGame(currentIdx, 'Точно в цель! ' + g.explain);
+  } else {
+    failGame(g.explain);
+  }
+}
+
+function toggleChip(chip) {
+  const bank = document.getElementById('wordBank');
+  const area = document.getElementById('answerArea');
+  if (chip.parentElement === bank) {
+    chip.classList.add('in-answer');
+    area.appendChild(chip);
+  } else {
+    chip.classList.remove('in-answer');
+    bank.appendChild(chip);
+  }
+}
+
+function checkBuilder() {
+  const g = games[currentIdx];
+  const area = document.getElementById('answerArea');
+  const built = Array.from(area.children).map(c => c.textContent).join(' ');
+  if (built === g.answer) {
+    speak(g.answer);
+    awardGame(currentIdx, 'Великолепно! Предложение собрано идеально!');
+  } else {
+    failGame('Проверь порядок слов и попробуй снова.');
+  }
+}
+
+let selL = null, selR = null;
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  const side = el.dataset.side;
+  if (side === 'L') {
+    document.querySelectorAll('#leftCol .match-item').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    selL = el;
+    speak(el.textContent);
+  } else {
+    document.querySelectorAll('#rightCol .match-item').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    selR = el;
+  }
+
+  if (selL && selR) {
+    if (selL.dataset.id === selR.dataset.id) {
+      selL.classList.remove('selected');
+      selR.classList.remove('selected');
+      selL.classList.add('matched');
+      selR.classList.add('matched');
+      playTone(700, 0.14, 'sine', 0.12);
+      selL = null; selR = null;
+      const total = document.querySelectorAll('#leftCol .match-item').length;
+      const matched = document.querySelectorAll('#leftCol .matched').length;
+      if (matched === total) {
+        awardGame(currentIdx, 'Все пары соединены правильно!');
+      }
+    } else {
+      playError();
+      const a = selL, b = selR;
+      selL = null; selR = null;
+      setTimeout(() => {
+        a.classList.remove('selected');
+        b.classList.remove('selected');
+      }, 350);
+    }
+  }
+}
+
+function prevGame() {
+  if (currentIdx > 0) { currentIdx--; renderGame(); }
+}
+
+function nextGame() {
+  if (currentIdx < games.length - 1) {
+    currentIdx++;
+    renderGame();
+  } else {
+    openGifts();
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openGifts() {
+  const grid = document.getElementById('giftGrid');
+  grid.innerHTML = giftsList.map(g => {
+    const ok = stars >= g.stars;
+    return `
+      <div class="gift-item ${ok ? 'unlocked' : ''}">
+        <div class="gift-emoji">${ok ? g.emoji : '🔒'}</div>
+        <div style="font-weight:800; margin:6px 0;">${g.name}</div>
+        <div style="font-size:0.85rem; color:#64748B;">${ok ? 'Открыто! ✨' : 'Нужно ' + g.stars + ' ⭐'}</div>
+      </div>
+    `;
+  }).join('');
+
+  const box = document.getElementById('superGiftBox');
+  if (stars >= 250) {
+    box.innerHTML = `
+      <h3>🎉 ПОЗДРАВЛЯЕМ! Твой Супер-Подарок открыт!</h3>
+      <p>Ты получаешь <b>Золотой Кубок Знатока Past Simple и Притяжательных местоимений</b> 🏆 и право на 5 минут весёлой музыкальной дискотеки!</p>
+      <button class="btn btn-music" onclick="playSuccess()">🎶 Сыграть фанфары победы!</button>
+      <button class="btn btn-cert" style="margin-left:8px;" onclick="closeModal('giftModal'); openCert();">🏆 Забрать сертификат</button>
+    `;
+  } else {
+    box.innerHTML = `
+      <h3>🎁 Главный Супер-Приз ждёт тебя на отметке 250 ⭐!</h3>
+      <p>Сейчас у тебя <b>${stars} ⭐</b>. Пройди ещё немного игр, чтобы открыть главный сюрприз!</p>
+    `;
+  }
+  openModal('giftModal');
+}
+
+function openCert() {
+  const done = completed.filter(Boolean).length;
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = done;
+  let grade = '5 (Отлично!) 🌟';
+  if (done < 15) grade = '3 (Хорошее начало!) 👍';
+  else if (done < 25) grade = '4 (Хорошо!) ✨';
+  document.getElementById('certGrade').textContent = grade;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+  openModal('certModal');
+  playSuccess();
+}
+
+renderGame();
+</script>
+</body>
+</html>
